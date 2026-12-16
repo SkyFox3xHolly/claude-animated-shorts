@@ -164,3 +164,9 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
 - Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
 - Flat holds read as freezes in QA (frozen span ≥12 f): every hold needs a creeping push-in.
+
+## Owner's engine on the Mac (templates/engine) — read USER_RULES.md first
+The skill above describes the original bridge template. The owner's working engine (Napoleon vs the Rabbits, Gimli Glider, The Great Emu War) is in `templates/engine/` = `~/Desktop/claude-animated-shorts` on the Mac (public/ assets stay on the Mac: Kenney CC0 kit in `public/bridge/kenney`, mixes in `public/<name>/mix.wav`).
+- New video: copy `src/videos/emu/` to `src/videos/<name>/`, rewrite story.ts (shots + camera keys in voice seconds), sets.ts (places), stage.ts (cast per shot), critters/outfits, anim.ts; register in `src/index.tsx`; put the composition id in `A_RENDRE.txt`.
+- Audio: `audio/<name>/align.py` (word timings from the known script), `mix.py` (voice ×1.1 + SFX + ducking), loudnorm −14 LUFS → `public/<name>/mix.wav`.
+- Script and sources: `templates/SCRIPT_<name>.md`.
