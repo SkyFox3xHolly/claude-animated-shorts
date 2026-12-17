@@ -56,9 +56,9 @@ const RAW: Raw[] = [
     K(FARM, 5.49, [C[0] - 0.5, 1.25, C[2] + 4.8], [C[0] + 18, 0.8, C[2] - 16], 43, 0.035),
   ] },
   // "The birds had a secret weapon." the black lookout on his termite mound, backlit by the low sun
-  { k: "tease", a: fr(5.49), b: fr(7.22), place: FARM, light: "golden", sunAz: 0, sunEl: 7, cInf: 12, keys: [
-    K(FARM, 5.49, [L[0] + 0.8, 1.0, L[2] + 6.5], [L[0], 2.6, L[2]], 40, 0.03),
-    K(FARM, 7.22, [L[0] + 0.7, 1.05, L[2] + 5.3], [L[0], 2.7, L[2]], 37, 0.04),
+  { k: "tease", a: fr(5.49), b: fr(7.22), place: FARM, light: "golden", sunAz: 150, sunEl: 12, cInf: 12, keys: [
+    K(FARM, 5.49, [L[0] + 1.4, 2.1, L[2] + 7.0], [L[0], 2.3, L[2]], 40, 0.03),
+    K(FARM, 7.22, [L[0] + 1.2, 2.2, L[2] + 5.8], [L[0], 2.5, L[2]], 37, 0.04),
   ] },
   // "And the army only found it when it was way too late." three confident faces (dramatic irony)
   { k: "faces", a: fr(7.22), b: fr(9.79), place: FARM, light: "golden", sunAz: 160, sunEl: 10, cInf: 12, keys: [
@@ -170,16 +170,16 @@ const RAW: Raw[] = [
     K(YARD, 55.53, [0.6, 2.6, 4.3], [0, 0.1, -0.6], 48),
   ] },
   // "That was the secret weapon. Every flock had a lookout: one huge black emu, standing guard."
-  { k: "reveal", a: fr(55.53), b: fr(60.99), place: FARM, light: "golden", sunAz: 20, sunEl: 9, cInf: 12, keys: [
+  { k: "reveal", a: fr(55.53), b: fr(60.99), place: FARM, light: "golden", sunAz: 150, sunEl: 12, cInf: 12, keys: [
     K(FARM, 55.53, [L[0] + 3.5, 1.4, L[2] + 9], [L[0], 2.4, L[2]], 40),
     K(FARM, 57.7, [L[0] + 2.4, 1.3, L[2] + 6.5], [L[0], 2.6, L[2]], 38, 0, "io"),
     K(FARM, 57.9, [L[0] + 9, 6, L[2] + 16], [L[0] + 2, 0.5, L[2] - 6], 46, 0, "out"),
     K(FARM, 58.7, [L[0] + 9, 6.3, L[2] + 16.5], [L[0] + 2, 0.5, L[2] - 6], 46),
-    K(FARM, 58.85, [L[0] + 0.9, 0.6, L[2] + 3.3], [L[0], 2.9, L[2]], 44, 0.06, "out"),
-    K(FARM, 60.99, [L[0] + 0.85, 0.62, L[2] + 3.0], [L[0], 2.9, L[2]], 42, 0.065),
+    K(FARM, 58.85, [L[0] + 1.6, 1.5, L[2] + 4.6], [L[0], 2.9, L[2]], 44, 0.05, "out"),
+    K(FARM, 60.99, [L[0] + 1.5, 1.5, L[2] + 4.2], [L[0], 2.9, L[2]], 42, 0.055),
   ] },
   // "The second the guns came out, he warned the others."
-  { k: "warn", a: fr(60.99), b: fr(63.46), place: FARM, light: "golden", sunAz: 20, sunEl: 9, cInf: 8, keys: [
+  { k: "warn", a: fr(60.99), b: fr(63.46), place: FARM, light: "golden", sunAz: 150, sunEl: 12, cInf: 8, keys: [
     K(FARM, 60.99, [L[0] + 6.2, 1.5, L[2] + 7.6], [L[0] + 1.8, 1.6, L[2] + 1.0], 44),
     K(FARM, 62.3, [L[0] + 6.0, 1.5, L[2] + 7.2], [L[0] + 1.8, 1.6, L[2] + 1.0], 43),
     K(FARM, 62.45, [L[0] + 6, 7, L[2] + 12], [L[0], 0.5, L[2] - 3], 46, 0, "out"),
@@ -201,9 +201,9 @@ const RAW: Raw[] = [
     K(FARM, 70.38, [C[0] - 3.8, 1.5, C[2] + 1.3], [C[0] - 6.2, 1.0, C[2] - 6], 43),
   ] },
   // "And the lookout?" alone on his mound at dusk, looks at us
-  { k: "andlook", a: fr(70.38), b: fr(71.68), place: FARM, light: "dusk", sunAz: 0, sunEl: 5, cInf: 12, keys: [
-    K(FARM, 70.38, [L[0] + 0.6, 1.6, L[2] + 5.2], [L[0], 2.7, L[2]], 38),
-    K(FARM, 71.68, [L[0] + 0.55, 1.65, L[2] + 4.6], [L[0], 2.75, L[2]], 36),
+  { k: "andlook", a: fr(70.38), b: fr(71.68), place: FARM, light: "dusk", sunAz: 150, sunEl: 7, cInf: 12, keys: [
+    K(FARM, 70.38, [L[0] + 1.2, 2.3, L[2] + 5.6], [L[0], 2.7, L[2]], 38),
+    K(FARM, 71.68, [L[0] + 1.1, 2.4, L[2] + 4.9], [L[0], 2.8, L[2]], 36),
   ] },
   // "Today, an emu stands on Australia's coat of arms, right next to the kangaroo. Still keeping watch."
   { k: "arms", a: fr(71.68), b: TOTAL, place: ARMS, light: "golden", sunAz: 40, sunEl: 20, cInf: 6, keys: [
