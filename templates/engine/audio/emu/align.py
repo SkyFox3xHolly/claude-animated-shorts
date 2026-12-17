@@ -1,7 +1,7 @@
 # Tighten pauses, then align the known script to speech chunks (no ASR model needed):
 # DP over word->chunk assignment (contiguous, boundaries prefer punctuation), syllable-proportional inside a chunk.
 import re, json, subprocess, numpy as np, soundfile as sf
-TEXT = open('/home/claude/omi/SCRIPT_emu.md').read().split('## Voice text')[1].split('## Shot plan')[0].strip()
+TEXT = open('/home/claude/omi/SCRIPT_emu.md').read().split('## Voice text')[1].split('## Thread')[0].split('## Shot plan')[0].strip()
 raw = subprocess.run(["ffmpeg","-v","error","-i","src/voice.mp3","-ac","1","-ar","44100","-f","f32le","-"],capture_output=True).stdout
 y = np.frombuffer(raw, np.float32).copy(); sr = 44100
 # speech activity at 10 ms

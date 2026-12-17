@@ -91,6 +91,12 @@ Engine = `templates/engine/` (copy of `~/Desktop/claude-animated-shorts`): three
 - Real intro, dynamic characters, don't reuse the same static shot; ~8 min render OK if quality is much better.
 - QA before the Mac render: `CHROME=<headless shell> GL=swangle node scripts/stills.mjs <Comp> qa/x_ <frames> 0.5`, contact sheets, fix framing. Vertical 9:16 is narrow (horizontal half-angle ≈ 11-17°): check every subject is in frame; billboard cards are unreadable from straight above (use oblique high angles); keep props from blocking the lens.
 
+- Owner review of EmuWar v1 (2026-12): "some shots badly made / badly centred, hat and animals buggy; even fixed, something is missing to make it THE video". Rules that came out of it:
+  - NEVER just list facts ("they did this, this, this"). Build a thread: an open loop in the hook (a mystery or promise), a recurring character planted in many shots before it is named, a reveal, and a payoff at the end (funny / wink). Viewers can guess what comes next, so the question must make them want to finish.
+  - Cinematic look without extra render cost: grade per video in `<video>/lights.ts` (teal shadows / warm highlights split tone, S-curve, mids sat ~1.15-1.25, vignette ~0.25), golden-hour low backlit sun for key scenes, dust motes in the light, DOF on close-ups. Avoid flat noon light everywhere.
+  - Animals: soft drooping feather tufts, thick legs (42/30), real feet; no spiky "sea urchin" outlines, no knee-bent spider poses in close-up (use the front view).
+  - 9:16 is narrow (half horizontal FOV ~13 deg at fov 46): for chases, film along the motion axis (camera ahead, looking back) or with a telephoto, never side-on with the subject far off-axis. Check every shot on mid-shot stills before deploying.
+
 ## 7. Technical gotchas learned (save hours)
 
 - three.js inside Remotion: anything loaded async inside the canvas (GLB, fonts) must `advance()` the R3F frame before `continueRender`; load fonts once in `index.tsx` before any canvas text.

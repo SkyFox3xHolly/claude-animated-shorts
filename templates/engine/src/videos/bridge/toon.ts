@@ -443,8 +443,8 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const yb = crown + 0.27 * HH, wb = (side ? 0.62 : 0.66) * W, up = army ? (side ? 0 : facing >= 0 ? 1 : 1) : 0;
     // brim (the turned-up half is drawn separately)
     const brim: P2[] = [];
-    for (let i = 0; i <= 24; i++) { const t = i / 24, x = cx + wb * (2 * t - 1) + (side ? 8 * u : 0); if (up && x > cx + 0.1 * W) continue; brim.push([x, yb - 3 * u * Math.sin(Math.PI * t)]); }
-    for (let i = 24; i >= 0; i--) { const t = i / 24, x = cx + wb * (2 * t - 1) + (side ? 8 * u : 0); if (up && x > cx + 0.1 * W) continue; brim.push([x, yb + 0.07 * HH * Math.sin(Math.PI * t) + 2 * u]); }
+    for (let i = 0; i <= 24; i++) { const t = i / 24, x = cx + wb * (2 * t - 1) + (side ? 8 * u : 0); if (up && x > cx + 0.22 * W) continue; brim.push([x, yb - 3 * u * Math.sin(Math.PI * t)]); }
+    for (let i = 24; i >= 0; i--) { const t = i / 24, x = cx + wb * (2 * t - 1) + (side ? 8 * u : 0); if (up && x > cx + 0.22 * W) continue; brim.push([x, yb + 0.07 * HH * Math.sin(Math.PI * t) + 2 * u]); }
     const B = R(brim); p.shadedFill(B, col, dk, light, wb, 0.4); p.poly(B, null, ow);
     // crown with a pinched top
     const cw = 0.34 * W, ch = 0.44 * HH, cr: P2[] = [];
@@ -457,12 +457,13 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(C, null, ow);
     if (up) {
       // the turned-up left brim: a fan pinned against the crown, Rising Sun badge on it
-      const fan: P2[] = [[cx + 0.08 * W, yb + 2 * u]];
-      for (let i = 0; i <= 10; i++) { const t = i / 10, ang = rad(-12 - 70 * t); fan.push([cx + 0.1 * W + 0.52 * W * Math.cos(ang) * (0.55 + 0.45 * (1 - t)), yb + 0.52 * W * Math.sin(ang) * 0.9]); }
-      fan.push([cx + 0.12 * W, yb - 0.4 * HH]);
+      // a narrow curved flap standing against the side of the crown (not a big fan)
+      const fan: P2[] = [[cx + 0.2 * W, yb + 2 * u]];
+      for (let i = 0; i <= 10; i++) { const t = i / 10; fan.push([cx + 0.2 * W + 0.26 * W * Math.sin(t * Math.PI * 0.5) * (1 - 0.35 * t), yb - 0.46 * HH * t]); }
+      for (let i = 10; i >= 0; i--) { const t = i / 10; fan.push([cx + 0.17 * W + 0.06 * W * t, yb - 0.44 * HH * t]); }
       const F = R(fan); p.shadedFill(F, col, dk, light, 0.4 * W, 0.4); p.poly(F, null, ow);
-      const [bx, by] = R([[cx + 0.3 * W, yb - 0.2 * HH]])[0];
-      p.ell(bx, by, 7 * u, 5 * u, "#d9b24a", 1.6 * u, 180, 360, deg);
+      const [bx, by] = R([[cx + 0.33 * W, yb - 0.24 * HH]])[0];
+      p.ell(bx, by, 6 * u, 4.5 * u, "#d9b24a", 1.6 * u, 180, 360, deg);
       for (let k = 0; k < 7; k++) { const ang = rad(180 + 15 + k * 25); p.stroke([[bx + 7 * u * Math.cos(ang), by + 5 * u * Math.sin(ang)], [bx + 13 * u * Math.cos(ang), by + 10 * u * Math.sin(ang)]], 1.8 * u, "#d9b24a"); }
     }
   } else if (o.hat === "bearskin") {

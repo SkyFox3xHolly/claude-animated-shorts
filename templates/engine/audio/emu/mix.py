@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.io import wavfile
 SR=48000; FPS=30; SP=1.1
-TOTAL=round(75.96*30/1.1)+18
+TOTAL=round(77.75*30/1.1)+20
 N=int(TOTAL/FPS*SR)
 V=lambda s: s/SP
 def load(n): sr,x=wavfile.read(f'wav_{n}.wav'); return x.astype(np.float64)/32768.0
@@ -15,17 +15,18 @@ def put(x,t,g,fade=0.15,dur=None):
     i=int(t*SR); j=min(N,i+len(x))
     if j>i: out[i:j]+=x[:j-i]*db(g)
 amb=load('outback')
-for a,b in [(0,17.06),(18.61,42.11),(48.2,63.61)]: put(amb,V(a),-27,0.3,V(b)-V(a))
-put(load('evening'),V(63.61),-25,0.5,TOTAL/FPS-V(63.61))
-put(load('truck'),V(18.4),-19,0.3,1.8)
-put(load('truck'),V(41.4),-16,0.2,V(48.4)-V(41.4))
-put(load('truck'),V(65.8),-21,0.3,2.0)
+for a,b in [(0,18.48),(20.05,48.34),(50.64,63.46)]: put(amb,V(a),-27,0.3,V(b)-V(a))
+put(amb,V(48.34),-31,0.3,V(50.64)-V(48.34))
+put(load('evening'),V(63.46),-25,0.5,TOTAL/FPS-V(63.46))
+put(load('truck'),V(19.9),-19,0.3,1.8)
+put(load('truck'),V(41.6),-16,0.2,V(47.9)-V(41.6))
+put(load('truck'),V(66.3),-21,0.3,2.0)
 put(load('lewis'),V(30.2),-13,0.02,1.2)
-put(load('lewis'),V(37.0),-13,0.02,V(38.6)-V(37.0))
-put(load('jam'),V(38.82),-11,0.01)
+put(load('lewis'),V(37.55),-13,0.02,V(39.0)-V(37.55))
+put(load('jam'),V(39.30),-11,0.01)
 emu=load('emus')
-put(emu,V(30.6),-16,0.1,2.6); put(emu,V(37.4),-19,0.2,2.0); put(emu,V(42.2),-18,0.3,V(48.2)-V(42.2)); put(emu,V(62.9),-15,0.1,2.4)
-for s in [7.10,17.06,18.61,33.39,39.43,42.11,50.92,58.85,72.20]: put(load('whoosh'),V(s)-0.3,-20,0.02)
+put(emu,V(30.5),-16,0.1,2.6); put(emu,V(37.6),-19,0.2,2.0); put(emu,V(42.3),-18,0.3,V(47.8)-V(42.3)); put(emu,V(62.6),-15,0.1,2.4)
+for s in [9.79,16.14,20.05,34.10,39.73,42.23,50.64,55.53,71.68]: put(load('whoosh'),V(s)-0.3,-20,0.02)
 sr,v=wavfile.read('voice_proc.wav'); v=v.astype(np.float64)/32768.0
 vv=np.zeros(N); vv[:min(N,len(v))]=v[:N]
 env=np.abs(vv); k=int(0.25*SR); env=np.convolve(env,np.ones(k)/k,mode='same'); duck=1-0.45*np.clip(env/0.05,0,1)

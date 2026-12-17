@@ -206,8 +206,8 @@ export const buildSets = (root: THREE.Object3D, kit: Kit): Anim => {
     const grp = new THREE.Group(); grp.position.set(P[0] + x0, 0, P[2] + z0); root.add(grp); wheat.push(grp);
     const top = new THREE.Mesh(boxGeo(V(0, 0, 0), V(w, 0.75, d), 6), M.wheat); top.receiveShadow = true; top.castShadow = true; grp.add(top);
     const tuft = new THREE.ConeGeometry(0.05, 0.22, 4); const geos: THREE.BufferGeometry[] = [];
-    for (let x = 0.2; x < w; x += step) for (let z = 0.2; z < d; z += step) { const t = tuft.clone(); t.translate(x + (Math.sin(x * 9 + z) * 0.1), 0.82, z + Math.cos(z * 7 + x) * 0.1); geos.push(t); }
-    const merged = mergeGeos(geos); if (merged) { const m = new THREE.Mesh(merged, M.wheat); m.castShadow = true; grp.add(m); }
+    for (let x = 0.2; x < 0; x += step) for (let z = 0.2; z < d; z += step) { const t = tuft.clone(); t.translate(x + (Math.sin(x * 9 + z) * 0.1), 0.82, z + Math.cos(z * 7 + x) * 0.1); geos.push(t); }
+    void mergeGeos; void geos;
   };
   const fence = (P: V3, x0: number, z0: number, x1: number, z1: number, n: number) => {
     for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, z = z0 + ((z1 - z0) * i) / n; bx(b, M.dwood, P, x - 0.05, 0, z - 0.05, x + 0.05, 1.1, z + 0.05); }
@@ -253,13 +253,18 @@ export const buildSets = (root: THREE.Object3D, kit: Kit): Anim => {
     const lg2 = makeLewis(M); lg2.position.set(P[0] + cx + 0.9, 0, P[2] + cz + 0.15); lg2.rotation.y = 0.15; root.add(lg2);
     for (const [dx, dy, dz] of [[-2.2, 0, -1.4], [-3.0, 0, -1.4], [-2.6, 0.55, -1.4], [-2.2, 0, -2.2], [-3.0, 0, -2.2], [-3.8, 0, -1.8]]) b.add(boxGeo(V(-0.38, 0, -0.3), V(0.38, 0.55, 0.3)), M.crate, Tm(P[0] + cx + dx, dy, P[2] + cz + dz));
         
-    bx(b, M.dwood, P, cx + 2.6, 0, cz + 0.6, cx + 2.7, 1.6, cz + 0.7); bx(b, M.dwood, P, cx + 4.1, 0, cz + 0.6, cx + 4.2, 1.6, cz + 0.7);
-    plane(M.day1, 1.6, 1.0, add(P, cx + 3.4, 1.25, cz + 0.72));
+    bx(b, M.dwood, P, cx - 6.3, 0, cz + 2.4, cx - 6.2, 1.6, cz + 2.5); bx(b, M.dwood, P, cx - 4.8, 0, cz + 2.4, cx - 4.7, 1.6, cz + 2.5);
+    plane(M.day1, 1.6, 1.0, add(P, cx - 5.5, 1.25, cz + 2.52));
     firedBoard = new THREE.Group(); root.add(firedBoard); { const fb = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.94), M.fired); fb.position.set(P[0] + cx + 1.6, 1.0, P[2] + cz + 2.42); fb.castShadow = true; firedBoard.add(fb);
       for (const dx of [0.95, 2.25]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.3, 0.1), M.dwood); post.position.set(P[0] + cx + dx, 0.65, P[2] + cz + 2.35); firedBoard.add(post); } }
     // the termite mound of the lookout
-    const mnd = new THREE.ConeGeometry(0.9, 2.2, 9); b.add(mnd, M.mound, Tm(P[0] + MOUND[0], 1.1, P[2] + MOUND[2]));
-    for (let i = 0; i < 5; i++) { const k = new THREE.ConeGeometry(0.35, 1.0, 7); b.add(k, M.mound, Tm(P[0] + MOUND[0] + Math.cos(i * 1.3) * 0.6, 0.5, P[2] + MOUND[2] + Math.sin(i * 1.3) * 0.5)); }
+    { // a lumpy cathedral termite mound with a flat-ish top the lookout can stand on
+      const mx = P[0] + MOUND[0], mz = P[2] + MOUND[2];
+      b.add(new THREE.CylinderGeometry(0.62, 1.35, 2.0, 11), M.mound, Tm(mx, 1.0, mz));
+      const top = new THREE.SphereGeometry(0.66, 12, 8); top.scale(1, 0.38, 1); b.add(top, M.mound, Tm(mx, 2.0, mz));
+      for (let i = 0; i < 7; i++) { const a = i * 0.9, r = 0.95 + 0.15 * (i % 2), h = 0.45 + 0.35 * ((i * 37) % 5) / 5;
+        const lump = new THREE.SphereGeometry(0.42 + 0.1 * (i % 3), 9, 7); lump.scale(1, 1.5, 1); b.add(lump, M.mound, Tm(mx + Math.cos(a) * r, h, mz + Math.sin(a) * r)); }
+    }
     // trucks: arriving at the camp / with the gun bolted on / driving home at sunset
     truckFarm = makeTruck(M, wheels); root.add(truckFarm); trucks.push(truckFarm);
     const tg = makeTruck(M, wheels, true); tg.position.set(P[0] + cx + 9, 0, P[2] + cz + 1); root.add(tg); trucks.push(tg); gunTruck = tg;
