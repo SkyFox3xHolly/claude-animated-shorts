@@ -483,6 +483,36 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[cx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.45 * W, 0.05 * HH, "#1d1b22", ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "bowler") {
+    const yb = crown + 0.24 * HH, ht = 0.42 * HH, wb = 0.33 * W, col = o.cap ?? "#2a2628";
+    const dome: P2[] = [];
+    for (let i = 0; i <= 16; i++) { const t = (i / 16) * Math.PI; dome.push([cx - wb * Math.cos(t), yb - ht * Math.sin(t) * (0.85 + 0.15 * Math.sin(t))]); }
+    const body = R(dome);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4);
+    p.clip(body, () => p.band(R([[cx - wb - 4 * u, yb - 0.08 * HH], [cx + wb + 4 * u, yb - 0.08 * HH]]), "#5a4a3a", 0.08 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    const [bx, by] = R([[cx, yb + 1 * u]])[0];
+    p.ell(bx, by, 0.44 * W, 0.045 * HH, shade(col, 0.8), ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "flatcap") {
+    const yb = crown + 0.3 * HH, col = o.cap ?? "#6a5a4a";
+    const top: P2[] = [];
+    for (let i = 0; i <= 14; i++) { const t = (i / 14) * Math.PI; top.push([cx - 0.36 * W * Math.cos(t) + (side ? 6 * u : 0), yb - 0.3 * HH * Math.sin(t)]); }
+    const body = R(top);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, 0.36 * W, 0.4);
+    p.poly(body, null, ow);
+    const f = side ? 1 : (facing || 0.6);
+    const peak = R([[cx + 0.05 * W * f - 0.2 * W, yb - 2 * u], [cx + 0.05 * W * f + 0.24 * W + (side ? 0.18 * W : 0), yb - 2 * u], [cx + 0.05 * W * f + 0.2 * W + (side ? 0.2 * W : 0), yb + 0.07 * HH], [cx + 0.05 * W * f - 0.16 * W, yb + 0.07 * HH]]);
+    p.poly(peak, shade(col, 0.78), ow * 0.8);
+  } else if (o.hat === "helmet") {
+    const yb = crown + 0.26 * HH, col = o.cap ?? "#2b2b2f";
+    const dome: P2[] = [];
+    for (let i = 0; i <= 16; i++) { const t = (i / 16) * Math.PI; dome.push([cx - 0.36 * W * Math.cos(t), yb - 0.5 * HH * Math.sin(t)]); }
+    const body = R(dome);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, 0.36 * W, 0.4);
+    p.poly(body, null, ow);
+    p.poly(R([[cx - 0.08 * W, yb - 0.5 * HH], [cx + 0.08 * W, yb - 0.5 * HH], [cx + 0.06 * W, yb - 0.08 * HH], [cx - 0.06 * W, yb - 0.08 * HH]]), "#d9b24a", ow * 0.7);
+    const [bx, by] = R([[cx + (side ? 0.12 * W : 0), yb + 1 * u]])[0];
+    p.ell(bx, by, 0.52 * W, 0.06 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
@@ -495,7 +525,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number];
+export type Prop = null | "icecream" | "shako" | "bucket" | "jar" | [("hammer" | "brush" | "gavel" | "stick"), number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -591,7 +621,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (wave !== undefined) {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u + 3 * u * wave, S[1] - 0.22 * HH], [tcx + 1.18 * T.a + 16 * u + 12 * u * wave, S[1] - 0.6 * HH]], front: false });
-    } else if (prop === "icecream") {
+    } else if (prop === "icecream" || prop === "bucket" || prop === "jar") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });
     } else if (Array.isArray(prop)) {
@@ -648,11 +678,24 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "bucket") { // tin pail held in front by the handle
+      p.stroke(curve([hx - 14 * u, hy + 14 * u], [hx, hy - 6 * u], [hx + 14 * u, hy + 14 * u]), 1.8 * u);
+      p.poly([[hx - 15 * u, hy + 12 * u], [hx + 15 * u, hy + 12 * u], [hx + 11 * u, hy + 42 * u], [hx - 11 * u, hy + 42 * u]], "#a8b0b6", 2.2 * u);
+      p.ell(hx, hy + 12 * u, 15 * u, 4 * u, "#5a3018", 1.8 * u);
+      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "jar") { // honey jar
+      p.poly([[hx - 12 * u, hy - 4 * u], [hx + 12 * u, hy - 4 * u], [hx + 12 * u, hy + 26 * u], [hx - 12 * u, hy + 26 * u]], "#e6a52c", 2.2 * u);
+      p.poly([[hx - 13 * u, hy - 10 * u], [hx + 13 * u, hy - 10 * u], [hx + 13 * u, hy - 3 * u], [hx - 13 * u, hy - 3 * u]], "#c8463a", 1.8 * u);
+      p.dot(hx, hy + 6 * u, 5.5 * u);
     } else if (Array.isArray(prop)) {
-      const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
+      const ang = rad(-70 + 105 * clamp(prop[1], 0, 1)), tool = prop[0];
       const Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
-      p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
-      p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
+      if (tool === "stick") p.band(Rh([[hx, hy + 8 * u], [hx, hy - 50 * u]]), "#9a6a3e", 3.2 * u, 1.2 * u, "round");
+      else p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
+      if (tool === "hammer") p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
+      else if (tool === "gavel") { p.poly(Rh([[hx - 18 * u, hy - 60 * u], [hx + 18 * u, hy - 60 * u], [hx + 18 * u, hy - 40 * u], [hx - 18 * u, hy - 40 * u]]), "#6a3a1e", 2.2 * u); p.poly(Rh([[hx - 18 * u, hy - 60 * u], [hx - 12 * u, hy - 60 * u], [hx - 12 * u, hy - 40 * u], [hx - 18 * u, hy - 40 * u]]), "#d9b24a", 1.2 * u); }
+      else if (tool === "brush") { p.poly(Rh([[hx - 9 * u, hy - 46 * u], [hx + 9 * u, hy - 46 * u], [hx + 8 * u, hy - 56 * u], [hx - 8 * u, hy - 56 * u]]), "#b8b8b0", 1.6 * u); p.poly(Rh([[hx - 9 * u, hy - 56 * u], [hx + 9 * u, hy - 56 * u], [hx + 7 * u, hy - 74 * u], [hx - 7 * u, hy - 74 * u]]), "#6a3a1a", 2 * u); }
+      else if (tool === "stick") p.ell(...(Rh([[hx, hy - 52 * u]])[0]), 7 * u, 7 * u, "#5a2e12", 1.6 * u);
       p.dot(hx, hy, 5.5 * u);
     }
   }
