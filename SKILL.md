@@ -16,11 +16,11 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 - Never say the channel's name in a voice-over or description.
 
 User rules that apply:
-- No captions or labels in the video.
+- ~~No captions~~ → **since 21 Dec 2026: white captions like the refs (USER_RULES §8).** No other labels/overlays.
 - English only.
 - Voice: one steady tone.
 - Jokes are researched real facts.
-- Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
+- Standard mix (current): voice + SFX (-6 dB), **no music** (old bridge mix had music +3 dB).
 - Final export 2K vertical: 1440x2560, `--scale 1.3333`.
 - Opus max verifies every check.
 - Save after every step.

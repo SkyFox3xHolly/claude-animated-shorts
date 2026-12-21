@@ -17,6 +17,8 @@ Read this + USER_RULES.md, then go. SKILL.md only if something here is unclear.
 - **Never pick the topic because it fits old assets.** Pick the best topic first, then see what can be reused.
 
 ## Process (stickman story, ~60–75 s, EN)
+> **21 Dec 2026 (USER_RULES §8 wins over anything below):** **white captions are required** (like the refs: measure size, words per line, position on the ref frames in references/, word timing from words.json). Audio = voice + ElevenLabs SFX only, no music.
+
 1. Topic + facts (2–4 web sources) → `templates/SCRIPT_<name>.md` (voice text, thread, sources).
 2. Voice Liam `TX3LPaxmHKxFdv7VOQHJ` (eleven_v4). Download via Claude in Chrome (navigate to download_url) → `device_stage_files` from ~/Downloads.
 3. ElevenLabs SFX (one per place / spot effect), never numpy audio.
