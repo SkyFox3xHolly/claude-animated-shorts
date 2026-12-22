@@ -82,6 +82,7 @@ Zack-D-Films style, Blender EEVEE on the Mac through `RUNNER.command` (jobs/*.jo
 ## 6. Format: stickman 3D "Mr Omi" (mromidev / RicksClips style, repo claude-animated-shorts)
 
 Engine = `templates/engine/` (copy of `~/Desktop/claude-animated-shorts`): three.js inside Remotion, flat toon card characters (`bridge/toon.ts`) in a painted 3D world, ink pass, lens blur, grade. One folder per video in `src/videos/<name>/` (story, sets, stage, critters, outfits, anim, world, lights, <Name>.tsx). Rendered on the Mac with `RENDER.command` (GPU angle, 2 tabs).
+- **LakeVanished** (22 Dec 2026, Lake Peigneur 1980, white captions, voice + SFX, no music): built, waiting for the owner's review.
 - Videos done: NapoleonRabbits, GimliGlider, **EmuWar** (16 Dec, owner picked "La Grande Guerre des émeus" over the molasses flood and the 1518 dancing plague).
 - Script formula: absurd true fact hook -> "**You see,**" right after the hook (essential) -> escalation -> "Wait, ...?" -> everyday analogy -> mechanism -> payoff -> callback twist. ~69 s. Facts sourced in `templates/SCRIPT_<name>.md`.
 - Voice: ElevenLabs **Liam `TX3LPaxmHKxFdv7VOQHJ`**, eleven_v4, one calm storytelling take, alive but never shouted. Pauses tightened (max 0.22 s) then `atempo=1.1`. No stretched/"underwater" processing.

@@ -34,6 +34,7 @@ Read this + USER_RULES.md, then go. SKILL.md only if something here is unclear.
 - **gimli** (Gimli Glider): plane (makePlane/posePlane), cockpit, cloud sea, ~20 fx icons (fxGauge, fxAlarm, fxSmoke, fxSparks, fxThought, fxFlag…), kidOnBike, skiers. Used in: GimliGlider.
 - **mincemeat** (Op. Mincemeat): map texture, office/beach/submarine sets, fx (IdCard, Ticket, Love, Bill, Arrow, Crab, Foam…). Used in: Mincemeat.
 - **molasses** (Boston 1919): street + houses, shop, elevated railway + train, firehouse, wagon, tank with hinged panels, brown wave heightfield, kitchen, court (placard, gavel, blueprint). Used in: MolassesFlood.
+- **peigneur** (Lake Peigneur 1980): polar whirlpool heightfield + spiral foam texture (`lakeAt`, `waterY`, `ride`), quiet lake, drained strata crater, canal + waterfall, 45 m drilling rig (`makeRig`), pier, 5 numbered barges, tug, rowing boat + rod, oaks with moss, depth sign, headframe, painted ground cutaway, salt gallery (lamps, pillars, mud stream, water column), mine cage, coffee + sugar cube, pizza + 14-inch hole, underwater bottom, fish card. Lights: storm, mine, deep. Used in: LakeVanished.
 
 ## Gotchas already paid for
 - `ST(x,z,y)` argument order → people underground/floating if swapped.
@@ -41,3 +42,6 @@ Read this + USER_RULES.md, then go. SKILL.md only if something here is unclear.
 - Liquids: plain Phong colour (twoTone reads wrong), smooth profiles (no cliffs), check sign of distances.
 - Faceted spheres → `mergeVertices`.
 - Characters at frame edge get cut: frame with margin.
+- ElevenLabs download in one go: `creative_execute_sandbox` concatenates voice + SFX into one mp3, open its preview_url in Chrome, fetch -> blob -> `a[download]`, stage from ~/Downloads, cut by the printed durations.
+- Whirlpool riders: add extra spin (`- 2.6*u`), never multiply `t` by a changing factor (they jump round several times).
+- `waterNear()` is transparent marks (black on its own): use `lakeTex()` from peigneur/sets.ts for opaque water.
