@@ -1,4 +1,5 @@
 # FAST.md — claude-animated-shorts (3D stickman / toon story shorts)
+> **Langue : EN ou FR au choix du propriétaire à chaque vidéo → lire `VOIX.md` avant l'étape voix** (il l'emporte sur les ID et la langue écrits plus bas).
 
 Read this + USER_RULES.md, then go. SKILL.md only if something here is unclear.
 

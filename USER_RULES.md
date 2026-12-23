@@ -31,6 +31,13 @@ The owner writes in French; answers and deliverables are in French; the videos t
 
 ## 2. Voices (ElevenLabs, eleven_v4, 1 take, `generations_count: 1`)
 
+> **HARD LIMIT, owner 23 Dec 2026, 11:30 (wins over every other line, all formats): 1 VIDEO = 1 VOICE GENERATION + 1 SOUND GENERATION AT MOST.** Voices, tone and rhythm are already validated.
+> - Voice: ONE call per video, `generations_count: 1`, the validated voice of this format, whole script in one take. No sample, no candidate, no second take, no second voice generated. A secondary character reuses lines already recorded, or the narrator tells it.
+> - Sound: at most ONE new sound effect per video, `generations_count: 1`. Everything else comes from the `audio/` folders.
+> - Do NOT ask the owner to approve the text: generate alone, directly. So reread the script carefully BEFORE the single call; afterwards fix problems by editing (cut, speed, silence), never by regenerating.
+> - A new voice is tried only if the owner asks for it in his message.
+
+
 - Word timings come with the result (`media.words`) → never pay for transcription.
 - Leading tags `[…]` are not spoken; inline tags change delivery mid-take.
 - Two-register videos = **two separate takes** (calm intro take + main take) placed on the timeline; same voice for both.
