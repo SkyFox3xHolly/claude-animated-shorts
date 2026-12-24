@@ -105,6 +105,8 @@ Engine = `templates/engine/` (copy of `~/Desktop/claude-animated-shorts`): three
   - Animals: soft drooping feather tufts, thick legs (42/30), real feet; no spiky "sea urchin" outlines, no knee-bent spider poses in close-up (use the front view).
   - 9:16 is narrow (half horizontal FOV ~13 deg at fov 46): for chases, film along the motion axis (camera ahead, looking back) or with a telephoto, never side-on with the subject far off-axis. Check every shot on mid-shot stills before deploying.
 
+- **Hats and hair (owner validated, 24 Dec 2026: "beaucoup beaucoup mieux", use for ALL next videos, EN and FR).** `bridge/hats.ts` draws every `hat:` value with a real front, side and back view, fitted to the head outline, hair showing underneath; `toon.ts` calls it by itself, so just set `hat: "..."`. Available: hair, cap, flatcap, bowler, tophat, akubra, slouch, helmet (firefighter), roman, shako, shako_tall, kepi, bonnet, bicorne, bearskin; studio extras (`X.*`): crown, wig, tricorne, naval, pilot, bandana, laurel, bun, conical, ushanka. A NEW hat goes in `hats.ts` with the 3 views. Never: a hat narrower than the head, brows drawn over it, a bald skull under it, the front drawing reused in profile. Check it on a front + profile close-up before the contact sheet.
+
 ## 7. Technical gotchas learned (save hours)
 
 - three.js inside Remotion: anything loaded async inside the canvas (GLB, fonts) must `advance()` the R3F frame before `continueRender`; load fonts once in `index.tsx` before any canvas text.

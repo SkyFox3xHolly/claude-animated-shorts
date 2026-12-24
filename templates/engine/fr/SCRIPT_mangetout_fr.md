@@ -1,0 +1,6 @@
+# Monsieur Mangetout, l'homme qui a mangé un avion (MangetoutFR), voix Hugo, 1 prise.
+
+Cet homme a mangé un avion. En entier. Et ce qui le rendait malade... c'était les bananes. Tu vois, Michel Lotito a grandi près de Grenoble. Très jeune, il découvre qu'il peut avaler du métal. Alors il en fait un spectacle. Des vélos. Des chariots de supermarché. Des télés. Même un cercueil. On l'appelle Monsieur Mangetout. Et en 1978, il s'attaque à un vrai avion. Les ailes, les sièges, l'hélice... tout. Attends. Comment on mange une aile d'avion ? Morceau par morceau. Il découpe tout en minuscules bouchées, et il avale ça avec beaucoup d'eau. Presque un kilo de métal par jour. Il lui faut deux ans. Les médecins l'examinent. La paroi de son estomac est deux fois plus épaisse que la normale. C'est comme s'il avait un pneu à la place du ventre. Alors surtout, n'essaie jamais. Toi, tu finirais à l'hôpital. Et le plus fou, c'est que la nourriture molle, il la supportait mal. Les bananes. Les œufs durs. Le livre des records lui offre une belle plaque en laiton, pour le féliciter. Et devine ce qu'il en a fait ? Il l'a mangée.
+
+Statut : VRAIE HISTOIRE. La vidéo dit deux fois de ne jamais imiter.
+Sources : Guinness World Records, Wikipédia, letribunaldunet.

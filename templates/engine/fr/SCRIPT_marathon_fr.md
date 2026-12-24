@@ -1,0 +1,6 @@
+# Le pire marathon de l'histoire (1904) (MarathonFR), voix Hugo, 1 prise.
+
+Aux Jeux olympiques de 1904, le premier à l'arrivée du marathon... est venu en voiture. Tu vois, on est à Saint-Louis, aux États-Unis. Il fait plus de trente degrés, la route est pleine de poussière, et il n'y a presque pas d'eau. Au départ, il y a un facteur cubain, Félix Carvajal. Il a perdu tout son argent aux dés. Il court en chaussures de ville, avec un pantalon coupé aux ciseaux. En route, il a faim. Il mange des pommes... pourries. Alors il fait une sieste. Un autre coureur est poursuivi par des chiens, loin hors du parcours. Et Fred Lorz ? Il est épuisé. Il monte dans une voiture, et il salue tout le monde. Sauf que la voiture tombe en panne. Alors il finit en courant... et il entre premier dans le stade. La foule hurle. On va le couronner. Et là... on découvre tout. Attends. Alors qui a gagné ? Thomas Hicks. Ses entraîneurs lui ont donné du blanc d'œuf, du cognac... et de la mort-aux-rats. À l'époque, on croyait que ça aidait. Il voit des choses qui n'existent pas. On le porte presque jusqu'à la ligne. Médaille d'or. Et notre facteur, après sa sieste ? Il finit quatrième. Comme quoi, dans la vie... une bonne sieste, ça vaut presque une médaille.
+
+Statut : VRAIE HISTOIRE.
+Sources : olympics.com, Smithsonian Magazine, History.com.

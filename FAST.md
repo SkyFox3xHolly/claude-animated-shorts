@@ -30,6 +30,8 @@ Read this + USER_RULES.md, then go. SKILL.md only if something here is unclear.
 
 ## Asset catalog (src/videos/*, shared toon in bridge/)
 - **bridge/toon.ts** (shared character): hats shako, shako_tall, cap, hair, bonnet, tophat, bowler, flatcap, helmet; props icecream, shako, bucket, jar; tools ["hammer"|"brush"|"gavel"|"stick", k]; builds kid/stout. Also grade.ts (GRADE_DAY/GOLDEN), ink.ts (outline), lensblur.ts, paint.ts.
+- **bridge/hats.ts** (24 Dec 2026, owner validated): all hats and hair, front / side / back. Used automatically by `toon.ts`. See USER_RULES section 6.
+- **src/fr/studio** (24 Dec 2026): short engine where one video = one file (cuts keyed on the words of the voice), 2D objects (`draw.ts`), 3D sets (`props.ts`), Tom (`cast.ts`). Read `src/fr/studio/LIRE_AVANT.md`. Used in: Eiffel, Viager, Cesar, Marathon, Mangetout, Cochon, Patates, FauxParis, Rails, Hublots (all FR). Rotate these sets and disguise them (reuse rule).
 - **emu** (Emu War): emu + chicken critters, farm, army truck/guns. Used in: EmuWar.
 - **nap** (Napoleon rabbits): rabbit, duck, breadBag critters, FUR, palace/park sets, Lab.tsx. Used in: NapoleonRabbits.
 - **gimli** (Gimli Glider): plane (makePlane/posePlane), cockpit, cloud sea, ~20 fx icons (fxGauge, fxAlarm, fxSmoke, fxSparks, fxThought, fxFlag…), kidOnBike, skiers. Used in: GimliGlider.

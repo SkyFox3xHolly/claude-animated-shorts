@@ -1,0 +1,6 @@
+# Le faux Paris de 1918 (FauxParisFR), voix Hugo, 1 prise.
+
+Pendant la guerre, la France a construit un faux Paris. Pour qu'on bombarde le mauvais. Tu vois, en 1918, des avions allemands lâchent leurs bombes sur la capitale. La nuit. Et à l'époque, pas de radar, pas de GPS. Les pilotes se repèrent à l'œil. Aux lumières, aux rails, et à la Seine. Alors un ingénieur, Fernand Jacopozzi, a une idée folle. On éteint le vrai Paris... et on en allume un autre, juste à côté. Avec de fausses rues. De fausses usines. Une fausse gare. Et même un faux train, qui ne roule pas : ce sont les lumières qui avancent. Comme une guirlande de Noël. Attends. Le pilote ne va pas trouver ça louche, une ville tout allumée ? Justement. Si c'est trop brillant, c'est un piège. Alors ils allument juste un peu. Comme une ville qui essaie de se cacher... et qui le fait mal. Génial. La fausse gare est prête. On attend les avions. Et là... plus rien. Le dernier raid vient d'avoir lieu. Puis la guerre se termine. Le faux Paris n'a jamais trompé personne. On l'a démonté. Mais Jacopozzi, lui, avait encore plein d'ampoules. Alors quelques années plus tard, il a illuminé... la vraie tour Eiffel.
+
+Statut : VRAIE HISTOIRE. Jacopozzi a illuminé la tour Eiffel en 1925.
+Sources : Paris ZigZag, Connexion France, Messy Nessy Chic, Culture Trip.

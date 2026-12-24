@@ -7,3 +7,9 @@
 
 ## Audio absent du dépôt
 Ce dépôt est public : les voix et bruitages (`public/fr/*.wav`, `audio/*/src/*.mp3`) restent sur le Mac du propriétaire. Sans eux, le rendu est muet ou échoue.
+
+## 24 déc. 2026 : 10 animated shorts
+- Rendu : double-clic sur `fr/RENDER_10_SHORTS.command` (entrée `src/fr/index10.tsx`). Scripts et sources : `fr/SCRIPT_*_fr.md`.
+- Pour en écrire d'autres : lire `src/fr/studio/LIRE_AVANT.md` (un short = un seul fichier).
+- Rails et Hublots sont des histoires inventées ; les 8 autres sont vraies.
+- `fr/REFAIRE_10_SHORTS.command` : écarte les rendus faits avec les anciens chapeaux et refait les vidéos.
